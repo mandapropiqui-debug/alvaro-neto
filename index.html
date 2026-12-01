@@ -315,6 +315,7 @@ section.sp{background:var(--paper);color:var(--ink)}section.sp .kick{color:#4d6a
 footer{padding:36px 20px 60px;text-align:center;color:var(--mut);font-size:12px}
 footer img{width:46px;margin:0 auto 12px;opacity:.8}
 /* chat faq */
+.pg{display:grid;gap:10px}.pg+.pg{margin-top:12px}
 .pgh{font-family:'Big Shoulders Display';font-weight:800;font-size:26px;text-transform:uppercase;margin:12px 0 -2px}
 .wa{border-radius:24px;overflow:hidden;background:#e9e5dc;color:var(--ink)}
 .wah{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--ink);color:var(--paper)}
@@ -341,7 +342,176 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
 #mas.bl{left:8px;bottom:12px;transform:translateX(-190px)}
 #mas.tr{right:8px;top:88px;transform:translateX(190px);flex-direction:row-reverse}
 #mas.show{transform:none}
-@media(min-width:900px){#mas.bl{left:calc(50% - 480px)}#mas.tr{right:calc(50% - 480px)}}
+
+/* ===== DESKTOP (>=900px): layout largo, refeito ===== */
+@media(min-width:900px){
+:root{--cl:max(56px,calc((100vw - 1240px)/2 + 56px))}
+.col{width:min(1240px,100%);padding:0 56px}
+section{padding:120px 0 130px;border-radius:56px 56px 0 0;margin-top:-44px}
+h2{font-size:clamp(64px,7.2vw,112px)}
+.kick{font-size:13px}
+.sub{font-size:18px;max-width:40ch;margin-top:16px}
+.btn{width:auto;min-width:260px}
+/* menu de vidro no canto superior esquerdo, alinhado ao conteudo */
+#menu{left:var(--cl);top:22px;width:470px;transform:translate(0,-140%);padding:7px}
+#menu.on{transform:translateY(var(--my,0px))}
+#menu a{font-size:10.5px;padding:10px 0 8px;gap:4px}
+#menu a svg{width:22px;height:22px}
+/* abertura */
+#open .blk{width:min(620px,100%)}
+#signO{width:min(400px,40vh)}
+.shout{font-size:clamp(44px,5.4vw,66px);margin-top:20px}
+#eqO{height:56px}
+#hold{max-width:460px;margin-left:auto;margin-right:auto;font-size:17px}
+/* hero */
+#palco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"txt pic" "tri tri";min-height:0}
+#palco .heroTop{grid-area:pic;height:min(100svh,920px);padding-top:0}
+#palco .heroOverW{grid-area:txt;margin:0;padding:0 0 0 var(--cl);background:none;align-self:center;display:block;z-index:3}
+#palco .heroOverW .col{width:100%;padding:0;max-width:560px;margin:0}
+#palco .heroTop{align-items:flex-start}
+#heroImg{height:min(122%,68vw);max-width:none;margin:165px 0 0 -70px;flex:none}
+#signH{top:150px;width:min(860px,112%);left:50%}
+.heroFade{height:26%;z-index:2}
+#palco .heroTop:before{content:"";position:absolute;left:0;top:0;bottom:0;width:30%;background:linear-gradient(90deg,var(--bg),transparent);z-index:2;pointer-events:none}
+.heroName{text-align:left}
+.heroName .wm{width:min(440px,100%);margin:0}
+.heroName p{font-size:14px;margin-top:14px}
+.heroBtns{margin-top:30px;max-width:440px}
+.heroBtns .btn{width:100%}
+#palco>.col{grid-area:tri;padding-top:20px}
+#triagem{width:min(820px,100%);margin:0 auto;padding:40px 44px 36px;border-radius:36px}
+#triagem h2{font-size:clamp(52px,5vw,72px)}
+#tbody{min-height:420px}
+.q{font-size:36px;margin-bottom:18px}
+.opts{grid-template-columns:1fr 1fr;gap:12px}
+.opt{font-size:17px;padding:18px}
+.ticketW{max-width:560px;margin:0 auto}
+/* cabecalho lateral fixo (musica, carnaval, contato) */
+#musica .col,#carnaval-2027 .col,#contato .col{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px;align-items:start}
+.hd{position:sticky;top:130px;align-self:start}
+/* cabecalho em cima (eventos, historia, resenha, contratante) */
+#eventos .hd,#historia .hd,#resenha .hd,#contratante .hd{position:static;margin-bottom:48px}
+/* musica */
+.hit{margin-top:0;aspect-ratio:16/10;border-radius:34px}
+.hit .ov h3{font-size:64px}
+.pair{gap:16px;margin-top:16px}
+/* radio: titulo + seletor + tocando agora a esquerda, capas a direita */
+#radio .col{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:56px;align-content:center;align-items:start}
+#radio .mn,#estrada .mn{display:contents}
+#radio .hd{position:static;grid-column:1;grid-row:1}
+.dial{grid-column:1;grid-row:2;margin:34px 0 0}
+.now{grid-column:1;grid-row:3;text-align:left;margin:30px 0 0}
+.now h3{font-size:52px;line-height:.95}
+.now p{justify-content:flex-start;font-size:15px;margin:12px 0 20px}
+.cf{grid-column:2;grid-row:1/span 3;align-self:center;height:520px;margin:0;overflow:hidden;border-radius:30px}
+.cc{width:280px;height:380px;margin-left:-140px;top:66px;border-radius:24px}
+.cc b{font-size:30px}.cc small{font-size:13px}
+/* agenda: texto e botao a esquerda, placar a direita */
+#estrada .col{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-content:center;align-items:start}
+#estrada .hd{position:static;grid-column:1;grid-row:1}
+#estrada .mn>.btn{grid-column:1;grid-row:2;margin-top:30px!important;justify-self:start;min-width:320px}
+.open-tag{grid-column:1;grid-row:3;justify-self:start;margin-top:16px}
+.board{grid-column:2;grid-row:1/span 3;align-self:center;margin-top:0;padding:30px 30px 34px;gap:10px;border-radius:34px}
+.board .lbl{font-size:12px;margin-bottom:6px}
+.fr{gap:5px}
+.fl{flex:1;width:auto;height:clamp(58px,5.4vw,80px);font-size:clamp(38px,3.8vw,56px);border-radius:8px}
+/* carnaval */
+.cd{margin-top:0;gap:14px}
+.cd b{font-size:78px}
+.cd span{font-size:12px}
+.cd div{padding:26px 6px 18px;border-radius:22px}
+.carn{gap:16px;margin-top:16px}
+.carn>div{min-height:260px;padding:24px;border-radius:26px}
+.carn .zp h3{font-size:42px}
+.carn img.lg{max-height:150px}
+.carn small{font-size:14.5px}
+#carnaval-2027 .mn>.btn{margin-top:20px!important}
+/* titulos em uma linha nas secoes de cabecalho em cima */
+#eventos h2 br,#resenha h2 br,#contratante h2 br{display:none}
+#eventos h2 br+span:before,#resenha h2 br+span:before,#contratante h2 br+span:before{content:"\00a0"}
+/* eventos: 3 cartoes com videos + faixa de corporativos */
+.fold{margin-top:0;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.fo{border-radius:30px;background:rgba(255,255,255,.06);display:flex;flex-direction:column}
+.fo>button{padding:28px 28px 8px;pointer-events:none;cursor:default}
+.fo h3{font-size:44px;min-height:1.84em}
+.fo:not(:has(.fan)) h3{min-height:0}
+.fo .plus{display:none}
+.fo .bd{grid-template-rows:1fr!important;flex:1}
+.fo .bd>div{display:flex;flex-direction:column;height:100%}
+.fan{height:auto;margin:10px 0 0;padding:0 28px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fan a,.fo.open .fan a:nth-child(n){position:static;width:auto;height:auto;margin:0;aspect-ratio:9/15;transform:none;z-index:auto;border-radius:16px;transition:transform .35s}
+.fan a:hover{transform:translateY(-6px)!important}
+.fo p{padding:18px 28px 0;font-size:15.5px;flex:1}
+.fo .mini-btn{margin:20px 28px 28px;align-self:flex-start}
+.fo:not(:has(.fan)){grid-column:1/-1;order:9;flex-direction:row;align-items:center;background:rgba(200,240,49,.1)}
+.fo:not(:has(.fan))>button{width:auto;padding:30px 12px 30px 32px}
+.fo:not(:has(.fan)) .bd>div{flex-direction:row;align-items:center}
+.fo:not(:has(.fan)) p{padding:0 24px;font-size:17px}
+.fo:not(:has(.fan)) .mini-btn{margin:24px 32px;align-self:center;white-space:nowrap}
+/* historia: titulo + numeros lado a lado, linha do tempo em zigue-zague */
+#historia .col{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:end}
+#historia .mn{display:contents}
+#historia .hd{grid-column:1;grid-row:1;margin:0}
+.nums{grid-column:2;grid-row:1;grid-template-columns:1fr 1fr;gap:14px;margin:0}
+.nums div{padding:24px 26px}
+.nums b{font-size:64px}
+.nums span{font-size:15px}
+.tl{grid-column:1/-1;grid-row:2;margin-top:84px;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:96px}
+.tl:before,#tlf{left:50%;margin-left:-2px}
+.st{margin-bottom:30px}
+.st:nth-child(even){grid-column:1;transform:translateX(-14px)}
+.st:nth-child(odd){grid-column:2;margin-top:78px;transform:translateX(14px)}
+.st.on{transform:none!important}
+.st:nth-child(even):before{left:auto;right:-58px}
+.st:nth-child(odd):before{left:-58px}
+.st:nth-child(even) a{flex-direction:row-reverse;text-align:right}
+.st a{padding:18px 22px;gap:20px}
+.st b{font-size:34px}
+.disc{width:84px;height:84px}.disc:after{inset:32px}
+/* resenha: 2x2 equilibrado */
+#resenha .mn{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:0;align-items:stretch}
+#g1{order:1}#g4{order:2}#g2{order:3}#g3{order:4}
+#resenha .gm{margin-top:0;padding:32px;border-radius:32px;display:flex;flex-direction:column}
+#resenha .gm h3{font-size:46px}
+#resenha .gm p.d{font-size:16px}
+#resenha .gm .mini-btn{align-self:flex-start}
+#g4 .mini-btn{align-self:center!important;min-width:220px}
+.reel{--rh:222px;height:var(--rh);flex:none;border-radius:20px}
+.reel span{height:var(--rh);line-height:var(--rh);font-size:84px}
+.fads{height:170px}
+.mix{grid-template-columns:1fr 1fr}
+.mvw{font-size:84px;min-width:200px}
+.mvc img{width:90px}
+.chain{font-size:14px}
+/* contratante: 3 grupos + chat largo */
+.pcards{margin-top:0;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start}
+.pg{gap:12px}.pg+.pg{margin-top:0}
+.pgh{font-size:34px;margin:0 0 4px}
+.pc{padding:20px;border-radius:22px}
+.pc b{font-size:27px}
+.faq{margin-top:64px}
+.wa{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-areas:"h h" "b q";border-radius:30px}
+.wah{grid-area:h;padding:16px 24px}
+.wah img{width:52px;height:52px}
+.wab{grid-area:b;height:470px;padding:26px 28px}
+.msg{max-width:64%}
+.msg p{font-size:16px;padding:12px 16px}
+.waq{grid-area:q;flex-direction:column;flex-wrap:nowrap;align-content:flex-start;padding:22px;gap:10px;overflow-y:auto}
+.waq button{font-size:15px;border-radius:16px;padding:13px 16px}
+/* contato */
+#contato .mn{display:grid;gap:14px}
+.cbs{margin-top:0;grid-template-columns:1fr 1fr;gap:14px}
+.cbs .btn:first-child{grid-column:1/-1}
+.cbs .btn{padding:24px}
+.amy{margin-top:16px;padding:22px;font-size:15px}
+.amy img{width:90px}
+footer{padding:50px 20px 70px;font-size:13px}
+#mas.bl{left:24px;bottom:24px}#mas.tr{right:24px;top:110px}
+}
+@media(min-width:1400px){
+.col{width:min(1320px,100%)}
+:root{--cl:max(56px,calc((100vw - 1320px)/2 + 56px))}
+}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -404,8 +574,11 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
 <section id="musica" class="s1">
   <div class="blob" style="top:-80px;right:-120px"></div>
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Música nova</span>
     <h2 class="rv d1"><span class="t-thin">Chegou</span><br><span class="t-bold">swing</span> <span class="t-thin">novo</span></h2>
+    </div>
+    <div class="mn">
     <a class="hit rv d2" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=2Y4_gxi72Vc">
       <img src="img/f04.webp" alt="Palco do Álvaro Neto com o letreiro AN iluminado">
       <span class="tag">CD · Outubro 2026</span>
@@ -415,31 +588,40 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
       <a class="mini" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=39h4mc3dOa8"><img src="img/f13.webp" alt=""><div class="ov"><b>Aleatório 2</b>Mente pra mim, 50 Reais e mais</div></a>
       <a class="mini" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=IqKLwrrx7w4"><img src="img/f14.webp" alt=""><div class="ov"><b>Aleatório 1</b>Seu Polícia e mais · 445 mil views</div></a>
     </div>
+    </div>
   </div>
 </section>
 
 <!-- 3 RADIO -->
 <section id="radio" class="s0">
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Rádio AN</span>
     <h2 class="rv d1"><span class="t-thin">Sintonize</span><br><span class="t-bold">o AN</span></h2>
     <p class="sub rv d2">Arraste as capas. Toque na do meio para assistir no YouTube.</p>
+    </div>
+    <div class="mn">
     <div class="dial rv" id="dial"><div class="needle" id="needle"></div>
       <button data-st="0" class="on">Novas e hits</button><button data-st="1">Repertórios</button><button data-st="2">Ao vivo</button></div>
     <div class="cf rv" id="cf"></div>
     <div class="now" id="now"><h3 id="nTitle"></h3><p><span class="eq"><i></i><i></i><i></i><i></i><i></i></span><span id="nMeta"></span></p><a id="nGo" class="mini-btn" target="_blank" rel="noopener">Assistir no YouTube ↗</a></div>
+    </div>
   </div>
 </section>
 
 <!-- 4 ESTRADA -->
 <section id="estrada" class="sl">
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Agenda</span>
     <h2 class="rv d1"><span class="t-thin">Por onde o</span><br><span class="t-bold">AN passou</span></h2>
     <p class="sub rv d2">Cidades onde o AN cantou em 2026. A agenda está aberta: a sua pode ser a próxima.</p>
+    </div>
+    <div class="mn">
     <div class="board rv" id="board"><div class="lbl"><span>Destino</span><span>2026</span></div></div>
     <a class="btn glass rv" style="margin-top:14px" href="#shows" data-tri="shows">Quero o AN na minha cidade</a>
     <span class="open-tag rv"><span class="eq" style="height:14px"><i></i><i></i><i></i></span> Agenda aberta</span>
+    </div>
   </div>
 </section>
 
@@ -447,33 +629,44 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
 <section id="carnaval-2027" class="s0">
   <div class="blob" style="bottom:-100px;left:-120px"></div>
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Carnaval 2027</span>
     <h2 class="rv d1"><span class="t-thin">Falta</span> <span class="t-bold">pouco</span><br><span class="t-thin">pro</span> <span class="t-bold">bloco</span></h2>
     <p class="sub rv d2">Contagem até o sábado de Carnaval, 6 de fevereiro de 2027. Agenda aberta para o Carnaval 2027.</p>
+    </div>
+    <div class="mn">
     <div class="cd rv" id="cd"><div><b id="cD">00</b><span>dias</span></div><div><b id="cH">00</b><span>horas</span></div><div><b id="cM">00</b><span>min</span></div><div><b id="cS">00</b><span>seg</span></div></div>
     <div class="carn rv">
       <div class="zp"><div><span class="kick" style="margin:0">Fevereiro</span></div><div><h3>Zé Pereira<br>de Timon-MA</h3><small>O AN abriu o Carnaval de Timon em fevereiro de 2026.</small></div></div>
       <div><img class="lg" src="img/bloco.webp" alt="Bloco do Alvaro Neto"><small>O bloco que é a cara da folia do AN.</small></div>
     </div>
     <a class="btn main rv" style="margin-top:16px" href="#carnaval" data-tri="carnaval"><i></i>Reservar o Carnaval</a>
+    </div>
   </div>
 </section>
 
 <!-- 6 EVENTOS -->
 <section id="eventos" class="s1">
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Eventos por tipo</span>
     <h2 class="rv d1"><span class="t-thin">Qual é o</span><br><span class="t-bold">seu evento?</span></h2>
+    </div>
+    <div class="mn">
     <div class="fold" id="fold"></div>
+    </div>
   </div>
 </section>
 
 <!-- 7 HISTORIA -->
 <section id="historia" class="s0">
   <div class="col">
+    <div class="hd">
     <span class="kick rv">História</span>
     <h2 class="rv d1"><span class="t-thin">Do</span> <span class="t-bold">menino</span><br><span class="t-thin">ao</span> <span class="t-bold">swing</span></h2>
     <p class="sub rv d2">Os projetos que o AN lançou no canal, do primeiro ao mais novo.</p>
+    </div>
+    <div class="mn">
     <div class="tl" id="tl"><div id="tlf"></div></div>
     <div class="nums">
       <div class="rv"><b data-n="93.6" data-k="mil">0</b><span>seguidores no Instagram</span></div>
@@ -481,15 +674,19 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
       <div class="rv"><b data-n="180" data-k="mil">0</b><span>views em "Não faz assim"</span></div>
       <div class="rv d1"><b data-n="90" data-k="+">0</b><span>vídeos no YouTube</span></div>
     </div>
+    </div>
   </div>
 </section>
 
 <!-- 8 RESENHA -->
 <section id="resenha" class="s1">
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Resenha</span>
     <h2 class="rv d1"><span class="t-thin">Brinque</span><br><span class="t-bold">com o AN</span></h2>
-    <p class="sub rv d2">Os jogos que ele faz no palco, agora no seu celular.</p>
+    <p class="sub rv d2">Os jogos que ele faz no palco, agora na sua tela.</p>
+    </div>
+    <div class="mn">
 
     <div class="gm rv" id="g1"><h3><span>Alvaro</span> Aleatório</h3><p class="d">Gire e descubra qual música do Aleatório toca agora.</p>
       <div class="reel"><div id="reelIn"></div></div>
@@ -508,6 +705,7 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
       <div class="timebar"><i id="mvt"></i></div><div class="sc" id="mvs">Toque em começar</div>
       <div class="mvb"><button id="bMorto" type="button">⬇ Morto</button><button id="bVivo" type="button">⬆ Vivo</button></div>
       <button class="mini-btn" id="mvGo" style="margin-top:14px">Começar</button></div>
+    </div>
   </div>
 </section>
 
@@ -515,19 +713,26 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
 <section id="contratante" class="sp">
   <div class="blob" style="top:40px;left:-140px"></div><div class="blob" style="bottom:20px;right:-140px;background:#9bb81a"></div>
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Pro contratante</span>
     <h2 class="rv d1"><span class="t-thin">Tudo pra</span><br><span class="t-bold">fechar a data</span></h2>
     <p class="sub rv d2">Os documentos do press kit abrem direto no Drive.</p>
+    </div>
+    <div class="mn">
     <div class="pcards" id="pcards"></div>
     <div class="faq" id="faq"></div>
+    </div>
   </div>
 </section>
 
 <!-- 10 CONTATO -->
 <section id="contato" class="s0">
   <div class="col">
+    <div class="hd">
     <span class="kick rv">Contato</span>
     <h2 class="rv d1"><span class="t-thin">Chama o</span><br><span class="t-bold">AN</span></h2>
+    </div>
+    <div class="mn">
     <div class="cbs">
       <a class="btn main rv" id="cta2" target="_blank" rel="noopener"><i></i>WhatsApp (86) 99924-1253</a>
       <a class="btn glass rv" target="_blank" rel="noopener" href="https://www.instagram.com/alvaronetooficial/">Instagram</a>
@@ -536,6 +741,7 @@ footer img{width:46px;margin:0 auto 12px;opacity:.8}
       <a class="btn glass rv" target="_blank" rel="noopener" href="https://www.threads.net/@alvaronetooficial">Threads</a>
     </div>
     <a class="amy rv" target="_blank" rel="noopener" href="https://www.instagram.com/amy.entretenimentos/"><img src="img/amy.webp" alt="Amy Entretenimentos"><span>Produção e booking: Amy Entretenimentos</span></a>
+    </div>
   </div>
 </section>
 </main>
@@ -718,24 +924,25 @@ const ST=[
 [['2Y4_gxi72Vc','Uma Tonelada de Swing','CD promocional · out/2026',4],['39h4mc3dOa8','Aleatório 2','Mente pra mim, 50 Reais e mais · 5,4 mil',13],['IqKLwrrx7w4','Aleatório 1','Seu Polícia e mais · 445 mil views',14],['pz6fDKtxWYQ','Não faz assim','feat. A Japa · 180 mil views',15],['4NJLQB0lyLI','Vício','Clipe oficial · 85 mil views',9],['HTTRlJWn2l8','Touro mecânico','Clipe oficial · 66 mil views',11]],
 [['_Zz5s5ZVOIg','Vibe de Verão 2026','CD promocional · jan/2026',2],['UNJ0sbrvT4k','De um jeito diferente','CD promocional · abr/2026',3],['OjEHlvVD5Ek','Resenha do AN','Ao vivo · 2025',1],['IjLvFlf5ffs','Explosivo','CD promocional · 2025',5],['SStxCZL6RH8','AN Sunset','DVD · 57 min',7],['ql7jFSSBQSI','No Pesqueirinho','DVD · 57 min · 45 mil views',12]],
 [['J6TQuEmet2A','Luar do São João','Especial de São João · 16 mil views',20],['4PzCYyo-Zmk','Bregão em Campo Maior-PI','Ao vivo · 10 min',10],['RM4LDzZcRTk','Pagode em São Luís-MA','Ao vivo',17],['Vs3CFTqjmt4','P do Pecado','Resenha do AN',8],['K7tdA8uQyGc','Água com açúcar','Resenha do AN',16],['WzY84tUUKnQ','15 anos','Ao vivo',19]]];
+const SPC=()=>innerWidth>=900?175:112,CFC=()=>.5;
 let st=0,pos=0,items=[];
 const cf=$('#cf');
 function loadSt(i){
-  st=i;items=ST[i];pos=0;
+  st=i;items=ST[i];pos=innerWidth>=900?1:0;
   cf.innerHTML=items.map(it=>'<div class="cc"><img src="img/f'+String(it[3]).padStart(2,'0')+'.webp" alt=""><div class="ov"><b>'+it[1]+'</b><small>'+it[2]+'</small></div></div>').join('');
   $$('#dial button').forEach((b,j)=>b.classList.toggle('on',j===i));$('#needle').style.transform='translateX('+(i*100)+'%)';
   place();
 }
 function place(){
-  [...cf.children].forEach((c,i)=>{const o=i-pos,a=Math.abs(o);c.style.transform='translateX('+o*112+'px) translateZ('+(-a*80)+'px) rotateY('+(-o*30)+'deg) scale('+(1-Math.min(a,3)*.07)+')';c.style.zIndex=100-Math.round(a*10);c.style.filter='grayscale('+Math.min(1,a)+') brightness('+(1-Math.min(a,2)*.18)+')'});
+  [...cf.children].forEach((c,i)=>{const o=i-pos,a=Math.abs(o);c.style.transform='translateX('+o*SPC()+'px) translateZ('+(-a*80)+'px) rotateY('+(-o*30)+'deg) scale('+(1-Math.min(a,3)*.07)+')';c.style.zIndex=100-Math.round(a*10);c.style.filter='grayscale('+Math.min(1,a)+') brightness('+(1-Math.min(a,2)*.18)+')'});
   const k=Math.max(0,Math.min(items.length-1,Math.round(pos))),it=items[k];
   $('#nTitle').textContent=it[1];$('#nMeta').textContent=it[2];$('#nGo').href=yt(it[0]);
 }
 let dragX=null,startPos=0,moved=0;
 cf.addEventListener('pointerdown',e=>{dragX=e.clientX;startPos=pos;moved=0;cf.setPointerCapture(e.pointerId)});
-cf.addEventListener('pointermove',e=>{if(dragX==null)return;const dx=e.clientX-dragX;moved=Math.max(moved,Math.abs(dx));pos=Math.max(-.4,Math.min(items.length-.6,startPos-dx/112));place()});
+cf.addEventListener('pointermove',e=>{if(dragX==null)return;const dx=e.clientX-dragX;moved=Math.max(moved,Math.abs(dx));pos=Math.max(-.4,Math.min(items.length-.6,startPos-dx/SPC()));place()});
 cf.addEventListener('pointerup',e=>{if(dragX==null)return;dragX=null;
-  if(moved<7){const r=cf.getBoundingClientRect(),off=Math.round((e.clientX-(r.left+r.width/2))/112);const k=Math.round(pos)+off;if(off===0){window.open(yt(items[Math.round(pos)][0]),'_blank')}else pos=Math.max(0,Math.min(items.length-1,k))}
+  if(moved<7){const r=cf.getBoundingClientRect(),off=Math.round((e.clientX-(r.left+r.width*CFC()))/SPC());const k=Math.round(pos)+off;if(off===0){window.open(yt(items[Math.round(pos)][0]),'_blank')}else pos=Math.max(0,Math.min(items.length-1,k))}
   else pos=Math.max(0,Math.min(items.length-1,Math.round(pos)));
   cf.querySelectorAll('.cc').forEach(c=>c.style.transition='transform .45s cubic-bezier(.2,.9,.2,1),filter .3s');place();setTimeout(()=>cf.querySelectorAll('.cc').forEach(c=>c.style.transition='filter .3s'),500)});
 $$('#dial button').forEach(b=>b.addEventListener('click',()=>loadSt(+b.dataset.st)));
@@ -777,7 +984,7 @@ $$('[data-n]').forEach(e=>co.observe(e));
 /* ===== Jogo: Aleatório (roleta) ===== */
 const SONGS=[['Seu Polícia','IqKLwrrx7w4','Aleatório 1'],['Largado às traças','IqKLwrrx7w4','Aleatório 1'],['Sua Metade','IqKLwrrx7w4','Aleatório 1'],['Brincar de Amar','0MfAxzuvsPs','Aleatório 1'],['Inquilina','0MfAxzuvsPs','Aleatório 1'],['Notificação Preferida','4qpvcVB_kxI','Aleatório 1'],['Oitava Dose','4qpvcVB_kxI','Aleatório 1'],['Proteção de Tela','QzngQDHnimE','Aleatório 1'],['Hoje Dói','QzngQDHnimE','Aleatório 1'],['Ficha Limpa','QzngQDHnimE','Aleatório 1'],['Gelo na Balada','gTzzazu6gOw','Aleatório 2'],['Segunda Opção','gTzzazu6gOw','Aleatório 2'],['Farsante','JowKXiElnaE','Aleatório 2'],['Briga Feia','B3UuKgBhYNw','Aleatório 2'],['Acordando o Prédio','B3UuKgBhYNw','Aleatório 2'],['Ressaca de Saudade','Gn08hU8GJ2c','Aleatório 2'],['Dia de Sorte','Gn08hU8GJ2c','Aleatório 2'],['Primeiro Ponto','WDLcFC2NqmA','Aleatório 2'],['Mente pra Mim','39h4mc3dOa8','Aleatório 2'],['50 Reais','39h4mc3dOa8','Aleatório 2'],['Alô Porteiro','39h4mc3dOa8','Aleatório 2']];
 const reel=$('#reelIn');let rN=0;
-function fillReel(win){const seq=[];for(let i=0;i<22;i++)seq.push(SONGS[Math.floor(Math.random()*SONGS.length)]);seq.push(win);seq.push(SONGS[0]);reel.style.transition='none';reel.style.transform='translateY(0)';reel.innerHTML=seq.map(s=>'<span>'+s[0]+'</span>').join('');void reel.offsetWidth;reel.style.transition='transform 2.6s cubic-bezier(.12,.7,.15,1)';reel.style.transform='translateY(-'+(22*64)+'px)'}
+function fillReel(win){const seq=[];for(let i=0;i<22;i++)seq.push(SONGS[Math.floor(Math.random()*SONGS.length)]);seq.push(win);seq.push(SONGS[0]);reel.style.transition='none';reel.style.transform='translateY(0)';reel.innerHTML=seq.map(s=>'<span>'+s[0]+'</span>').join('');void reel.offsetWidth;reel.style.transition='transform 2.6s cubic-bezier(.12,.7,.15,1)';reel.style.transform='translateY(-'+(22*reel.parentElement.clientHeight)+'px)'}
 reel.innerHTML='<span>Gire!</span>';
 $('#spin').addEventListener('click',()=>{const w=SONGS[Math.floor(Math.random()*SONGS.length)];$('#spinGo').style.display='none';fillReel(w);setTimeout(()=>{const a=$('#spinGo');a.textContent='Cai no '+w[2]+' · assistir no YouTube ↗';a.href=yt(w[1]);a.style.display='inline';a.style.color='var(--lime)'},2700)});
 
@@ -813,7 +1020,7 @@ $('#mvs').textContent='Recorde: '+bst;
 /* ===== Press kit cards + FAQ ===== */
 const IC={doc:'M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8zM14 3v5h5',cam:'M4 20V8l8-5 8 5v12zM9 20v-6h6v6',bed:'M3 18v-7a3 3 0 013-3h12a3 3 0 013 3v7M3 14h18M3 18v2M21 18v2',pic:'M3 7a2 2 0 012-2h3l2-2h4l2 2h3a2 2 0 012 2v11a2 2 0 01-2 2H5a2 2 0 01-2-2zM12 17a4 4 0 100-8 4 4 0 000 8z',vid:'M3 6h13a2 2 0 012 2v8a2 2 0 01-2 2H3zM18 10l4-2v8l-4-2',mus:'M9 18V6l11-2v12M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',ig:'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 16a4 4 0 100-8 4 4 0 000 8z'};
 const PKG=[['Documentos técnicos',[['Rider técnico','Estrutura de palco e som','https://drive.google.com/file/d/1hY-sPt3dciO_R4vHhxxtKs5u9UZnjjrx/view','doc'],['Camarim','O que a equipe precisa','https://drive.google.com/file/d/1j3mlUeHSBkEjdjJuF9w79N4O-WG2HVET/view','cam'],['Hospedagem','Hotel e acomodação','https://drive.google.com/file/d/1AHCM3V4391mdeDC7Q_ZoNflLrTmvu9XA/view','bed']]],['Fotos e vídeos',[['Fotos','Pasta com fotos de show','https://drive.google.com/drive/folders/1AEpKymJ5Gdf0EVYmAg-YKXe7lKPeW9HW','pic'],['Vídeos','Pasta com vídeos','https://drive.google.com/drive/folders/1-G8f3dmncbXP7UAtKnTqbqI4AGzm2Ass','vid']]],['Ouvir e seguir',[['Spotify','Perfil do artista','https://open.spotify.com/artist/3ux0pPEy86ZRThsR7rKyrp?si=EEx5LdReRyuPr5lCft-cJQ','mus'],['Instagram','@alvaronetooficial','https://www.instagram.com/alvaronetooficial/','ig']]]];
-$('#pcards').innerHTML=PKG.map(g=>'<h3 class="pgh rv">'+g[0]+'</h3>'+g[1].map(k=>'<a class="pc rv" target="_blank" rel="noopener" href="'+k[2]+'"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+IC[k[3]]+'"/></svg></span><span><b>'+k[0]+'</b><small>'+k[1]+'</small></span><span class="ar">↗</span></a>').join('')).join('');
+$('#pcards').innerHTML=PKG.map(g=>'<div class="pg"><h3 class="pgh rv">'+g[0]+'</h3>'+g[1].map(k=>'<a class="pc rv" target="_blank" rel="noopener" href="'+k[2]+'"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+IC[k[3]]+'"/></svg></span><span><b>'+k[0]+'</b><small>'+k[1]+'</small></span><span class="ar">↗</span></a>').join('')+'</div>').join('');
 const FQ=[['Como contrato o Álvaro Neto?','Pelo botão Contrate agora ou pela triagem de 5 passos no topo da página. O pedido de data chega pronto no WhatsApp (86) 99924-1253.'],['De onde é o Álvaro Neto?','Álvaro Neto é cantor de Teresina, no Piauí.'],['Que estilos ele toca?','Forró, swing e pagode.'],['Que tipos de evento ele faz?','Shows, eventos corporativos, aniversários, casamentos e festas, além do Carnaval.'],['Onde vejo rider técnico, camarim e hospedagem?','Nos cartões do press kit logo acima. Cada um abre o documento no Drive.'],['Tem agenda aberta para o Carnaval 2027?','Sim. A agenda para o Carnaval 2027 está aberta. Faça o pedido de data pela triagem.'],['Quem cuida da produção e do booking?','A Amy Entretenimentos, que aparece na bio oficial do artista.']];
 const faq=$('#faq');
 faq.innerHTML='<div class="wa"><div class="wah"><img src="img/hero.webp" alt="Álvaro Neto"><div><b>Álvaro Neto</b><small>online</small></div></div><div class="wab" id="wab"><div class="msg in"><img src="img/hero.webp" alt=""><p>E aí! Toque numa pergunta e eu respondo.</p></div></div><div class="waq" id="waq"></div></div>';
@@ -839,6 +1046,9 @@ function masNext(){
     setTimeout(()=>{mas.classList.remove('show');setTimeout(()=>{corner=corner==='bl'?'tr':'bl';busy=false;setTimeout(masNext,5000)},900)},3600)}));
 }
 })();
+
+/* menu de vidro: perto do nome no inicio (desktop), sobe ao rolar */
+(function(){const m=document.getElementById('menu'),w=document.querySelector('.heroName .wm');function mp(){let y=0;if(innerWidth>=900&&scrollY<140){y=Math.max(0,w.getBoundingClientRect().top+scrollY-m.offsetHeight-34-22)}m.style.setProperty('--my',y+'px')}addEventListener('scroll',mp,{passive:true});addEventListener('resize',mp);mp();setTimeout(mp,600)})();
 </script>
 </body>
 </html>
